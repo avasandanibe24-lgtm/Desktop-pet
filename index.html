@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Desktop Pet</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: rgba(0, 0, 0, 0);
+      pointer-events: none; /* Keep the screen click-through */
+    }
+
+    #pet-container {
+      position: absolute;
+      bottom: 20px;
+      left: 0px; 
+      width: 140px;
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      pointer-events: auto; /* Make the pet box interactable */
+      -webkit-app-region: drag; /* Draggable window */
+      user-select: none;
+    }
+
+    #pokemon-sprite {
+      max-width: 90px;
+      max-height: 90px;
+      image-rendering: pixelated; 
+      -webkit-user-drag: none;
+    }
+
+    /* Small control bar right underneath the sprite */
+    #control-bar {
+      margin-top: 5px;
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 4px 8px;
+      border-radius: 12px;
+      opacity: 0; /* Hidden by default */
+      transition: opacity 0.2s ease;
+      -webkit-app-region: no-drag; /* CRITICAL: Allows buttons to be clickable inside a drag zone */
+    }
+
+    /* Show controls seamlessly when hovering over the pet area */
+    #pet-container:hover #control-bar {
+      opacity: 1;
+    }
+
+    .btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="pet-container">
+    <img id="pokemon-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/25.gif" alt="Pet" />
+    
+    <div id="control-bar">
+      <button class="btn" id="pause-btn" title="Pause/Play">⏸️</button>
+      <button class="btn" id="change-btn" title="Change Pokemon">🔄</button>
+    </div>
+  </div>
+
+  <script>
+    const pet = document.getElementById('pet-container');
+    const sprite = document.getElementById('pokemon-sprite');
+    const pauseBtn = document.getElementById('pause-btn');
+    const changeBtn = document.getElementById('change-btn');
+    
+    let positionX = 0;
+    let direction = 1;
+    const speed = 1.2;
+    let currentState = 'walking'; 
+    let isPaused = false;
+
+    // --- POKEMON ROSTER ---
+    const pokemonList = [
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/25.gif",  // Pikachu
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/1.gif",   // Bulbasaur
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/4.gif",   // Charmander
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/7.gif",   // Squirtle
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/133.gif" // Eevee
+    ];
+    let currentPokemonIndex = 0;
+
+    // --- BUTTON CONTROLS ---
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      pauseBtn.innerText = isPaused ? "▶️" : "⏸️";
+    });
+
+    changeBtn.addEventListener('click', () => {
+      currentPokemonIndex = (currentPokemonIndex + 1) % pokemonList.length;
+      sprite.src = pokemonList[currentPokemonIndex];
+    });
+
+    function updateBehavior() {
+      if (!isPaused) {
+        const rand = Math.random();
+        if (rand < 0.6) {
+          currentState = 'walking';
+        } else {
+          currentState = 'idle'; 
+        }
+      }
+      setTimeout(updateBehavior, Math.random() * 4000 + 2000);
+    }
+
+    function loop() {
+      // Only process positions if the user hasn't explicitly hit pause
+      if (!isPaused && currentState === 'walking') {
+        positionX += speed * direction;
+        const windowWidth = window.innerWidth;
+
+        if (positionX > windowWidth - 140 && direction === 1) {
+          direction = -1;
+        } else if (positionX < 0 && direction === -1) {
+          direction = 1;
+        }
+
+        pet.style.left = positionX + 'px';
+      }
+
+      // Sprite direction adjustments
+      if (direction === 1) {
+        sprite.style.transform = 'scaleX(1)';
+      } else {
+        sprite.style.transform = 'scaleX(-1)';
+      }
+
+      // Visual state cue
+      if (isPaused) {
+        sprite.style.opacity = '1.0';
+      } else if (currentState === 'idle') {
+        sprite.style.opacity = '0.75';
+      } else {
+        sprite.style.opacity = '1.0';
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    updateBehavior();
+    loop();
+  </script>
+</body>
+</html>

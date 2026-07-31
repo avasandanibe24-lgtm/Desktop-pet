@@ -1,0 +1,26 @@
+{
+  "name": "desktop-pet",
+  "version": "1.0.0",
+  "description": "My Animated Desktop Pet",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "keywords": [],
+  "author": "Your Name",
+  "license": "ISC",
+  "build": {
+    "appId": "com.yourname.desktoppet",
+    "electronVersion": "43.1.1",
+    "productName": "DesktopPet",
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json"
+    ]
+  }
+}
