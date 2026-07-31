@@ -38,21 +38,29 @@ The application supports multiple animated pets, runtime pet switching, global k
 
 ### Pikachu
 
-![Pikachu](assets/screenshots/pikachu.png)
+<img width="122" height="122" alt="pikachu-desktoppet" src="https://github.com/user-attachments/assets/e08f2ff9-ff94-46f0-ab51-e0eba99f4875" />
+
 
 ### Squirtle
 
-![Squirtle](assets/screenshots/squirtle.png)
+<img width="122" height="120" alt="squirtle-desktoppet" src="https://github.com/user-attachments/assets/bbca319f-9e27-4276-8fa0-b2a4f0f54e35" />
+
 
 ### Widget Controls
 
-![Controls](assets/screenshots/widget.png)
+<img width="252" height="271" alt="contr" src="https://github.com/user-attachments/assets/bafe6bab-df5c-4d04-8dcb-3a9bcb60bd75" />
+
 
 ---
 
 ## Demonstration
 
 A short demonstration video of the Desktop Pet is included in this repository.
+
+
+https://github.com/user-attachments/assets/eeedb564-f227-498a-8445-42028e009614
+
+
 
 The demonstration showcases:
 
